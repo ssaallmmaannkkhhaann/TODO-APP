@@ -1,0 +1,148 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --primary-bg: #f0f2f5;
+    --container-bg: #ffffff;
+    --main-accent-color: #4a90e2;
+    --main-accent-hover: #357abd;
+    --text-color: #333333;
+    --subtle-text-color: #888888;
+    --border-color: #dddddd;
+    --danger-color: #e74c3c;
+    --danger-hover: #c0392b;
+    --success-color: #2ecc71;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to the top */
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+/* --- 2. Main App Container --- */
+.bg-container {
+    background-color: var(--container-bg);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--main-accent-color);
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+}
+
+/* --- 3. Input and Add Button Area --- */
+#todo-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s ease;
+}
+
+#todo-input:focus {
+    outline: none;
+    border-color: var(--main-accent-color);
+}
+
+#add-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: var(--main-accent-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#add-btn:hover {
+    background-color: var(--main-accent-hover);
+    transform: translateY(-2px);
+}
+
+/* --- 4. Todo List Styling --- */
+#todo-list {
+    list-style-type: none;
+    margin-top: 25px;
+    text-align: left;
+}
+
+#todo-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+#todo-list li:hover {
+    transform: scale(1.02);
+    background-color: #f1f1f1;
+}
+
+/* --- 5. Todo Item States & Actions --- */
+
+/* Style for a completed todo item */
+#todo-list li.completed {
+    text-decoration: line-through;
+    color: var(--subtle-text-color);
+    background-color: #e9f5e9;
+}
+
+/* Style for a delete button (You will need to add this in your JS!) */
+.delete-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+/* --- 6. Responsive Design for Mobile --- */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    .bg-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
